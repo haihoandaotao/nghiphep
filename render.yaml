@@ -1,0 +1,41 @@
+services:
+  - type: web_service
+    name: leave-management-backend
+    env: node
+    plan: free
+    repo: https://github.com/haihoandaotao/leave-management
+    branch: main
+    buildCommand: "cd backend && npm install && npx prisma generate && npm run build"
+    startCommand: "cd backend && npm start"
+    envVars:
+      - key: DATABASE_URL
+        scope: env
+      - key: JWT_SECRET
+        scope: env
+      - key: GOOGLE_CLIENT_ID
+        scope: env
+      - key: FRONTEND_URL
+        scope: env
+
+  - type: static_site
+    name: leave-management-frontend
+    plan: free
+    repo: https://github.com/haihoandaotao/leave-management
+    branch: main
+    buildCommand: "cd frontend && npm install && npm run build"
+    publishRoot: "frontend/dist"
+    envVars:
+      - key: VITE_API_URL
+        scope: env
+      - key: VITE_GOOGLE_CLIENT_ID
+        scope: env
+
+databases:
+  - name: leave-management-db
+    model: managed
+    databaseName: leave_management
+    user: leave_management_user
+    plan: free
+    region: singapore
+
+# Notes: replace <your-github-username> and <your-repo-name> with actual values before pushing.
