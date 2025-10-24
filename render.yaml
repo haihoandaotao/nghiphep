@@ -3,7 +3,7 @@ services:
     name: leave-management-backend
     env: node
     plan: free
-    repo: https://github.com/haihoandaotao/leave-management
+    repo: https://github.com/haihoandaotao/nghiphep
     branch: main
     buildCommand: "cd backend && npm install && npx prisma generate && npm run build"
     startCommand: "cd backend && npm start"
@@ -20,7 +20,7 @@ services:
   - type: static_site
     name: leave-management-frontend
     plan: free
-    repo: https://github.com/haihoandaotao/leave-management
+    repo: https://github.com/haihoandaotao/nghiphep
     branch: main
     buildCommand: "cd frontend && npm install && npm run build"
     publishRoot: "frontend/dist"
